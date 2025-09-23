@@ -24,6 +24,10 @@ Não utiliza banco de dados, os usuários são armazenados em arrays.
   - Aplica novamente as regras de senha forte
   - Substitui senha com `password_hash`
 
+- Funções adicionais
+  - Listar usuários cadastrados
+  - Excluir usuário do sistema
+
 ## Estrutura de Pastas
 
 `/index.php`<br>
@@ -69,6 +73,16 @@ Não utiliza banco de dados, os usuários são armazenados em arrays.
 - **Entrada:** email `joao@unimar.br`  
 
 - **Resultado esperado:** `E-mail já está em uso`
+
+### Caso 6 — Deletando usuário cadastrado
+- **Entrada:** chamada na função de `deletar usuário` passando o `ID 2`
+
+- **Resultado esperado:** mensagem `Usuário excluído com sucesso`
+
+### Caso 7 — Retornando lista de usuários vazia
+- **Entrada:** lista de usuários como um `array vazio`
+
+- **Resultado esperado:** mensagem `Nenhum usuário encontrado`
 
 ## Limitações
 

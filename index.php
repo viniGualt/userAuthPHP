@@ -25,3 +25,21 @@ echo "<b>Saída: </b>" . $userManager->resetPassword(1, "NovaSenha1") . "<br>";
 echo "<h4>Caso 5 — Cadastro de usuário com e-mail duplicado</h4>";
 echo "<b>Entrada:</b> email já existente no array - joao@unimar.br" . "<br>"; 
 echo "<b>Saída: </b>" . $userManager->createUser("Teste", "joao@unimar.br", "Senha12345") . "<br>";
+
+echo "<h4>Caso 6 — Deletar o usuário de ID 2</h4>";
+echo "<p><b>1º Lista de usuários cadastrados:</b></p>";
+echo $userManager->listUsers();
+echo "<p><b>Deletando usuário de ID 2:</b></p>";
+echo $userManager->deleteUser(2);
+
+echo "<p><b>2º Lista de usuários cadastrados:</b></p>";
+echo $userManager->listUsers();
+
+echo "<h4>Caso 7 — Apresentar lista de usuários vazia</h4>";
+
+echo $userManager->deleteUser(1) . "<br>";
+echo $userManager->deleteUser(3) . "<br>";
+echo $userManager->deleteUser(4) . "<br>";
+
+echo "<p><b>Lista de usuários cadastrados:</b></p>";
+echo $userManager->listUsers();

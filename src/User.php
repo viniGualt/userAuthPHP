@@ -5,7 +5,7 @@ class User
     private int $id;
     private string $name;
     private string $email;
-    private string $password; // hash
+    private string $password; // hash no userManager
 
     public function __construct(int $id, string $name, string $email, string $password)
     {

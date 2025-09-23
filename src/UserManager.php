@@ -14,20 +14,13 @@ class UserManager
         $this->userList[] = new User(3, "Jonas Carlos", "jonas@unimar.br", password_hash("Unimar2025", PASSWORD_DEFAULT));
     }
 
-    private function findUserByEmail(string $email): ?User
+    private function findUser(string $field, string | int $value): ?User
     {
         foreach ($this->userList as $user) {
-            if ($user->getEmail() === $email) {
+            if ($field === "email" && $user->getEmail() === $value) {
                 return $user;
             }
-        }
-        return null;
-    }
-
-    private function findUserById(int $id): ?User
-    {
-        foreach ($this->userList as $user) {
-            if ($user->getId() === $id) {
+            if ($field === "id" && $user->getId() === $value) {
                 return $user;
             }
         }
@@ -41,7 +34,7 @@ class UserManager
             return $emailValidation;
         }
 
-        if ($this->findUserByEmail($email)) {
+        if ($this->findUser('email',$email)) {
             return "E-mail já está em uso";
         }
 
@@ -59,7 +52,7 @@ class UserManager
 
     public function login(string $email, string $password): string
     {
-        $user = $this->findUserByEmail($email);
+        $user = $this->findUser('email', $email);
 
         if ($user && password_verify($password, $user->getPassword())) {
             return "Login realizado com sucesso. Bem-vindo, " . $user->getName();
@@ -75,12 +68,40 @@ class UserManager
             return $passwordValidation;
         }
 
-        $user = $this->findUserById($id);
+        $user = $this->findUser('id', $id);
         if (!$user) {
             return "Usuário não encontrado";
         }
 
         $user->setPassword(password_hash($newPassword, PASSWORD_DEFAULT));
         return "Senha alterada com sucesso";
+    }
+
+    public function listUsers(): string
+    {
+        if (empty($this->userList)) {
+            return "Nenhum usuário encontrado";
+        }
+
+        $users = "";
+
+        foreach ($this->userList as $user) {
+            $users .= "<p>" . "ID: " . $user->getId() .
+                " | Nome: " . $user->getName() .
+                " | Email: " . $user->getEmail() . "</p>";
+        }
+
+        return $users;
+    }
+
+    public function deleteUser(int $id): string
+    {
+        foreach ($this->userList as $index => $user) {
+            if ($user->getId() === $id) {
+                unset($this->userList[$index]);
+                return "Usuário removido com sucesso";
+            }
+        }
+        return "Usuário não encontrado";
     }
 }
